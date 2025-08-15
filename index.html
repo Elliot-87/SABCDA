@@ -1,0 +1,3036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABCDA - Building South African Entrepreneurs</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        
+html {
+  scroll-behavior: smooth;
+}
+        /* Custom styles */
+        .navbar-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .video-overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .slide-in-left {
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+        .slide-in-right {
+            transform: translateX(50%);
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+        .slide-in-left.active, .slide-in-right.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+<!-- Compact Sidebar Navigation -->
+<div class="fixed left-0 top-0 h-[100vh] z-40 md:flex flex-col mb-4 mt-20">
+  <div class="flex flex-col items-center justify-between h-full px-2 py-4 bg-[#181818] bg-opacity-90 backdrop-blur-sm rounded-r-xl">
+    <!-- Top Navigation Section -->
+    <div class="flex flex-col items-center space-y-4">
+      <a href="#" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-300 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Home</span>
+      </a>
+      
+      <a href="#goals" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-300 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Our Goals</span>
+      </a>
+      
+      <a href="#structure" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Organisational Structure</span>
+      </a>
+    </div>
+
+    <!-- Middle Navigation Section -->
+    <div class="flex flex-col items-center space-y-4">
+      <a href="#consulting" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-300 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Focus Areas</span>
+      </a>
+      
+      <a href="#gallery" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-300 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Gallery</span>
+      </a>
+      
+      <a href="#stats" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-300 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Our Impact</span>
+      </a>
+      
+      <a href="#stories" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Success Stories</span>
+      </a>
+    </div>
+
+    <!-- Bottom Navigation Section -->
+    <div class="flex flex-col items-center space-y-4">
+      <a href="#blog" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-300 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Blog</span>
+      </a>
+      
+      <a href="#mentorship" class="group relative p-2 hover:bg-white/10 rounded-xl transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+        </svg>
+        <span class="sidebar-tooltip group-hover:scale-100">Spazza Mentorship</span>
+      </a>
+      
+      <a href="#contact" class="group relative p-2 hover:bg-yellow-400/20 rounded-xl transition-all duration-300">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-400 group-hover:text-yellow-300 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+          <span class="absolute inset-0 rounded-full bg-yellow-400 opacity-0 group-hover:opacity-10 group-hover:animate-ping duration-1000"></span>
+        </div>
+        <span class="sidebar-tooltip group-hover:scale-100 origin-left">
+          Join Our Community
+          <span class="absolute bottom-full left-1/2 w-2 h-2 -translate-x-1/2 rotate-45 bg-gray-900"></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- Dynamic Social Topbar -->
+<div class="sticky top-0 z-40 bg-gradient-to-r from-blue-600 to-blue-800 text-white text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-10">
+      <!-- Left side - Announcement -->
+      <div class="flex items-center space-x-2">
+        <span class="hidden sm:inline-flex items-center group">
+          <i class="fas fa-phone-alt mr-1 text-blue-200 group-hover:text-white transition-colors duration-300"></i>
+          <span class="text-blue-100 group-hover:text-white transition-colors duration-300">+2711 681 0465</span>
+        </span>
+        <span class="hidden md:inline-flex items-center ml-4 group">
+          <i class="fas fa-envelope mr-1 text-blue-200 group-hover:text-white transition-colors duration-300"></i>
+          <span class="text-blue-100 group-hover:text-white transition-colors duration-300">masikulebc@gmail.com</span>
+        </span>
+      </div>
+      
+      <!-- Right side - Dynamic Social Stack -->
+      <div class="flex items-center space-x-1">
+        <!-- Twitter - Floats up and changes color -->
+        <a href="#" class="social-icon group" aria-label="Twitter">
+          <span class="sr-only">Twitter</span>
+          <div class="icon-container group-hover:-translate-y-1 group-hover:shadow-lg group-hover:bg-sky-500">
+            <i class="fab fa-x-twitter"></i>
+          </div>
+        </a>
+        
+        <!-- Facebook - Expands slightly -->
+        <a href="#" class="social-icon group" aria-label="Facebook">
+          <span class="sr-only">Facebook</span>
+          <div class="icon-container group-hover:scale-110 group-hover:bg-blue-600">
+            <i class="fab fa-facebook-f"></i>
+          </div>
+        </a>
+        
+        <!-- Instagram - Gradient pulse effect -->
+        <a href="#" class="social-icon group" aria-label="Instagram">
+          <span class="sr-only">Instagram</span>
+          <div class="icon-container group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:via-pink-600 group-hover:to-yellow-500">
+            <i class="fab fa-instagram"></i>
+          </div>
+        </a>
+        
+        <!-- LinkedIn - Professional bounce -->
+        <a href="#" class="social-icon group" aria-label="LinkedIn">
+          <span class="sr-only">LinkedIn</span>
+          <div class="icon-container group-hover:animate-bounce-short group-hover:bg-blue-700">
+            <i class="fab fa-linkedin-in"></i>
+          </div>
+        </a>
+        
+        <!-- YouTube - Shake and red highlight -->
+        <a href="#" class="social-icon group" aria-label="YouTube">
+          <span class="sr-only">YouTube</span>
+          <div class="icon-container group-hover:animate-shake group-hover:bg-red-600">
+            <i class="fab fa-youtube"></i>
+          </div>
+        </a>
+        
+        <!-- TikTok - Neon pulse effect -->
+        <a href="#" class="social-icon group" aria-label="TikTok">
+          <span class="sr-only">TikTok</span>
+          <div class="icon-container group-hover:shadow-neon group-hover:text-cyan-300">
+            <i class="fab fa-tiktok"></i>
+          </div>
+        </a>
+        
+        <!-- Join Community - Floating action -->
+        <a href="#" class="ml-2 hidden md:inline-flex items-center px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-all duration-300 group">
+          <span class="text-xs font-medium text-white group-hover:tracking-wider transition-all">Join Community</span>
+          <i class="fas fa-arrow-right ml-1 text-xs text-white group-hover:translate-x-1 transition-transform"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Navigation -->
+<nav class="sticky top-0 z-50 backdrop-blur-md bg-white/70 shadow-sm supports-backdrop-blur:bg-white/70" 
+     x-data="{ 
+       mobileMenuOpen: false,
+       openSubmenu: null,
+       toggleSubmenu(menu) {
+         this.openSubmenu = this.openSubmenu === menu ? null : menu;
+       }
+     }">
+      <a href="https://wa.me/27765891021" target="_blank" 
+     class="whatsapp-button flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#128C7E] shadow-lg transform hover:scale-110 transition-all duration-300 group mb-5px">
+    <i class="fab fa-whatsapp text-white text-2xl"></i>
+    <span class="whatsapp-tooltip group-hover:opacity-100 text-[#25D366]">Chat with Us</span>
+  </a>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-24 items-center">
+      <!-- Logo -->
+   <a href="/" class="flex-shrink-0 flex items-center space-x-3 hover:opacity-90 transition-opacity duration-200">
+  <!-- Logo -->
+  <img class="h-16" src="images/1.png" alt="SABCDA Logo">
+
+  <!-- Business Name -->
+  <span class="text-2xl font-semibold tracking-wide" style="color:yellow-600; font-family: 'Poppins', sans-serif;">
+    SABCDA
+  </span>
+</a>
+
+
+
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8">
+        <!-- About Us Dropdown -->
+        <div class="navbar-dropdown group relative">
+          <button class="text-gray-800 hover:text-yellow-600 px-3 py-2 text-lg font-medium transition duration-300 flex items-center">
+            About Us <i class="fas fa-chevron-down ml-2 text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+          </button>
+          <div class="dropdown-menu absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-0 py-1 w-48 z-50
+              transition-all duration-200 origin-top transform opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0">
+            <a href="#about" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Our Story</a>
+            <a href="#mission" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Mission & Vision</a>
+            <a href="#team" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Management Team</a>
+          </div>
+        </div>
+
+        <!-- Programs Dropdown -->
+        <div class="navbar-dropdown group relative">
+          <button class="text-gray-800 hover:text-yellow-600 px-3 py-2 text-lg font-medium transition duration-300 flex items-center">
+            Programs<i class="fas fa-chevron-down ml-2 text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+          </button>
+          <div class="dropdown-menu absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-0 py-1 w-48 z-50
+              transition-all duration-200 origin-top transform opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0">
+            <a href="#RTBCDM" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">RTBCDM Model</a>
+            <a href="#spazza" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Spazza Shop Development</a>
+            <a href="#community" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Community Enterprises</a>
+            <a href="#business" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Business Forums</a>
+          </div>
+        </div>
+
+        <!-- Services Dropdown -->
+        <div class="navbar-dropdown group relative">
+          <button class="text-gray-800 hover:text-yellow-600 px-3 py-2 text-lg font-medium transition duration-300 flex items-center">
+            Services<i class="fas fa-chevron-down ml-2 text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+          </button>
+          <div class="dropdown-menu absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-0 py-1 w-48 z-50
+              transition-all duration-200 origin-top transform opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0">
+            <a href="#training" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Training & Development</a>
+            <a href="#consulting" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Business Consulting</a>
+            <a href="#fundraising" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Fundraising Assistance</a>
+            <a href="#tender" class="block px-4 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600">Tendering Support</a>
+          </div>
+        </div>
+
+        <a href="#partners" class="text-gray-800 hover:text-yellow-600 px-3 py-2 text-lg font-medium transition duration-300">Partners</a>
+        <a href="#news" class="text-gray-800 hover:text-yellow-600 px-3 py-2 text-lg font-medium transition duration-300">News</a>
+        <a href="#contact" class="text-gray-800 hover:text-yellow-600 px-3 py-2 text-lg font-medium transition duration-300">Contact</a>
+      </div>
+
+      <!-- Call Us Button -->
+      <a href="tel:+27765891021" class="hidden md:flex items-center bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-md transition duration-300">
+        <span class="mr-2">📞</span>
+        Call Us
+      </a>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden flex items-center">
+        <button @click="mobileMenuOpen = !mobileMenuOpen" type="button" 
+                class="inline-flex items-center justify-center p-2 rounded-md text-gray-800 hover:text-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                :aria-expanded="mobileMenuOpen"
+                aria-controls="mobile-menu">
+          <span x-show="!mobileMenuOpen" class="sr-only">Open main menu</span>
+          <svg x-show="!mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span x-show="mobileMenuOpen" class="sr-only">Close main menu</span>
+          <svg x-show="mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div x-show="mobileMenuOpen" 
+       x-transition:enter="transition ease-out duration-200"
+       x-transition:enter-start="opacity-0 scale-95"
+       x-transition:enter-end="opacity-100 scale-100"
+       x-transition:leave="transition ease-in duration-150"
+       x-transition:leave-start="opacity-100 scale-100"
+       x-transition:leave-end="opacity-0 scale-95"
+       class="md:hidden bg-white shadow-lg border-t border-gray-200 overflow-hidden"
+       id="mobile-menu"
+       @click.away="mobileMenuOpen = false">
+    <div class="px-2 pt-2 pb-3 space-y-1">
+      <!-- About Us Mobile Dropdown -->
+      <div class="space-y-1">
+        <button @click="toggleSubmenu('about')" 
+                class="w-full flex items-center justify-between px-3 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400 font-medium">
+          About Us
+          <svg :class="{'rotate-180': openSubmenu === 'about'}" class="transform h-4 w-4 ml-2 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div x-show="openSubmenu === 'about'" 
+             x-collapse
+             class="ml-4 space-y-1">
+          <a href="#about" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Our Story</a>
+          <a href="#mission" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Mission & Vision</a>
+          <a href="#team" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Management Team</a>
+        </div>
+      </div>
+
+      <!-- Programs Mobile Dropdown -->
+      <div class="space-y-1">
+        <button @click="toggleSubmenu('programs')" 
+                class="w-full flex items-center justify-between px-3 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400 font-medium">
+          Programs
+          <svg :class="{'rotate-180': openSubmenu === 'programs'}" class="transform h-4 w-4 ml-2 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div x-show="openSubmenu === 'programs'" 
+             x-collapse
+             class="ml-4 space-y-1">
+          <a href="#RTBCDM" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">RTBCDM Model</a>
+          <a href="#spazza" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Spazza Shop Development</a>
+          <a href="#community" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Community Enterprises</a>
+          <a href="#business" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Business Forums</a>
+        </div>
+      </div>
+
+      <!-- Services Mobile Dropdown -->
+      <div class="space-y-1">
+        <button @click="toggleSubmenu('services')" 
+                class="w-full flex items-center justify-between px-3 py-2 text-gray-800 hover:bg-yellow-50 hover:text-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400 font-medium">
+          Services
+          <svg :class="{'rotate-180': openSubmenu === 'services'}" class="transform h-4 w-4 ml-2 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div x-show="openSubmenu === 'services'" 
+             x-collapse
+             class="ml-4 space-y-1">
+          <a href="#training" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Training & Development</a>
+          <a href="#consulting" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Business Consulting</a>
+          <a href="#fundraising" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Fundraising Assistance</a>
+          <a href="#tender" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-yellow-50 hover:text-yellow-600 font-normal text-sm">Tendering Support</a>
+        </div>
+      </div>
+
+      <!-- Simple links -->
+      <a href="#partners" class="block px-3 py-2 rounded-md text-gray-800 hover:bg-yellow-50 hover:text-yellow-600 font-medium">Partners</a>
+      <a href="#news" class="block px-3 py-2 rounded-md text-gray-800 hover:bg-yellow-50 hover:text-yellow-600 font-medium">News</a>
+      <a href="#contact" class="block px-3 py-2 rounded-md text-gray-800 hover:bg-yellow-50 hover:text-yellow-600 font-medium">Contact</a>
+
+      <!-- Mobile Call Us Button -->
+      <a href="tel:+27765891021" class="block w-full text-center bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-md transition duration-300 mt-2">
+        <span class="mr-2">📞</span>
+        Call Us
+      </a>
+    </div>
+  </div>
+</nav>
+
+    <!-- Hero Section with Video Background -->
+    <div class="relative h-screen overflow-hidden">
+        <video autoplay loop muted class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover">
+            <source src="videos/vid.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay absolute inset-0 z-10 flex items-center justify-center">
+            <div class="text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    Developing South African <span class="text-yellow-400">Businesses</span> Communities & <span class="text-yellow-400">Religion</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-10">
+                    Empowering local businesses, creating jobs, and fostering economic growth through our RTBCDM model
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#RTBCDM" class="px-8 py-4 bg-yellow-600 text-white font-bold rounded-lg hover:bg-yellow-700 transition duration-300 text-lg">
+                        Learn About Our Model
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-gray-800 transition duration-300 text-lg">
+                        Join Our Network
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center z-20">
+            <a href="#main-content" class="text-white animate-bounce">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="bg-gray-50">
+        <!-- Stats Section -->
+        <!-- Stats Section -->
+<div id="stats" class="py-16 bg-yellow-600 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Tagline -->
+    <div class="text-center mb-12" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Empowering Communities, One Step at a Time</h2>
+      <p class="text-xl opacity-90">Our impact in numbers</p>
+    </div>
+
+    <!-- Animated Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+      <!-- Stat 1 -->
+      <div class="p-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="text-4xl font-bold mb-2 counter" data-target="1200">0</div>
+        <div class="text-xl">Community Organizations</div>
+      </div>
+      
+      <!-- Stat 2 -->
+      <div class="p-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="text-4xl font-bold mb-2 counter" data-target="500">0</div>
+        <div class="text-xl">Spazza Shops Developed</div>
+      </div>
+      
+      <!-- Stat 3 -->
+      <div class="p-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="text-4xl font-bold mb-2 counter" data-target="2500">0</div>
+        <div class="text-xl">Jobs Created</div>
+      </div>
+      
+      <!-- Stat 4 -->
+      <div class="p-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="text-4xl font-bold mb-2 counter" data-target="9">0</div>
+        <div class="text-xl">Provinces Covered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AOS Animation Library (for scroll animations) -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Counter Animation Script -->
+<script>
+  // Initialize AOS (Animate On Scroll)
+  AOS.init({
+    duration: 800,
+    easing: 'ease-in-out',
+    once: true
+  });
+
+  // Counter Animation Logic
+  document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200; // Animation speed (lower = faster)
+
+    const animateCounters = () => {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / speed;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(animateCounters, 1);
+        } else {
+          counter.innerText = target.toLocaleString(); // Adds commas if needed
+        }
+      });
+    };
+
+    // Trigger counter when stats section is in view
+    const statsSection = document.getElementById('stats');
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        animateCounters();
+        observer.unobserve(statsSection); // Stop observing after first trigger
+      }
+    }, { threshold: 0.5 });
+
+    observer.observe(statsSection);
+  });
+</script>
+
+        <!-- About Page Content -->
+<div id="about" class="bg-white">
+    <!-- Hero Section for About Page -->
+    <div class="relative h-96 overflow-hidden bg-gray-900">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" 
+             alt="Community gathering" 
+             class="w-full h-full object-cover opacity-70">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">About <span class="text-yellow-400">SABCDA</span></h1>
+                <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto">
+                    Building South African aspiring entrepreneurs and small businesses to be corporate entities
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Our Story Section -->
+    <div class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Our <span class="text-yellow-600">Story</span></h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        The infiltration of rural and township businesses by foreign competitors became a matter of great concern to South African citizens. Daily, business and job opportunities were being lost, while unemployment, poverty, and crime rates continued to rise.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Faced with these challenges and with little assistance from authorities, South African aspiring entrepreneurs, emerging small businesses, and community leaders under the banner of African Renaissance Chamber of Commerce and Industry, led by Masikule Business Consultancy, decided to take action.
+                    </p>
+                    <p class="text-lg text-gray-600">
+                        This collective effort resulted in the development of the <strong>Rural, Township, Business and Community Development Model (RTBCDM)</strong>, which is now being implemented across South Africa to counter these economic challenges and create sustainable opportunities.
+                    </p>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                    <img src="images/story.jpg" 
+                         alt="Community meeting" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">The Birth of RTBCDM</h3>
+                        <p>A model developed by the people, for the people</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission & Vision Section -->
+    <div id="mission" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our <span class="text-yellow-600">Mission</span> & <span class="text-yellow-600">Vision</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Guiding principles that drive our organization forward
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Mission Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-l-4 border-yellow-500 transform transition duration-500 hover:scale-105">
+                    <div class="flex items-center mb-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mr-4">
+                            <i class="fas fa-bullseye text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">Our Mission</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        To establish business and community development structures that empower local economies and revive Christian religious values through strategic partnerships.
+                    </p>
+                    <ul class="space-y-3 pl-2">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Establishment of business and community development structures</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Reviving Christian religious values in communities</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Strategic partnerships with local and international organizations</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Vision Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-l-4 border-yellow-500 transform transition duration-500 hover:scale-105">
+                    <div class="flex items-center mb-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mr-4">
+                            <i class="fas fa-eye text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">Our Vision</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        To build a South Africa that respects the values of each nation, where citizens transfer skills, share opportunities, and create wealth together in the spirit of Ubuntu.
+                    </p>
+                    <ul class="space-y-3 pl-2">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">A country that respects the values of each nation</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Citizens who transfer skills and share opportunities</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">A rainbow nation built on Ubuntu culture</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Goals Section -->
+    <div id="goals" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our <span class="text-yellow-600">Goals</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Concrete objectives that guide our daily operations and long-term strategy
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-lg border-t-4 border-yellow-500">
+                    <div class="text-yellow-600 text-4xl font-bold mb-4">01</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Mobilize South Africans</h3>
+                    <p class="text-gray-600">
+                        Uniting all South Africans (black and white) around the common goal of rebuilding the country through economic empowerment.
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-lg border-t-4 border-yellow-500">
+                    <div class="text-yellow-600 text-4xl font-bold mb-4">02</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Integrate Communities</h3>
+                    <p class="text-gray-600">
+                        Connecting rural and township communities with the main economic development streams of the country.
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-lg border-t-4 border-yellow-500">
+                    <div class="text-yellow-600 text-4xl font-bold mb-4">03</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Develop Entrepreneurs</h3>
+                    <p class="text-gray-600">
+                        Recruiting and developing aspiring entrepreneurs, small business people, and community leaders to become independent contractors.
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-lg border-t-4 border-yellow-500">
+                    <div class="text-yellow-600 text-4xl font-bold mb-4">04</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Create Community Enterprises</h3>
+                    <p class="text-gray-600">
+                        Establishing and developing Community Owned Enterprises that generate sustainable jobs and wealth opportunities.
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-lg border-t-4 border-yellow-500">
+                    <div class="text-yellow-600 text-4xl font-bold mb-4">05</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Eradicate Poverty & Crime</h3>
+                    <p class="text-gray-600">
+                        Creating economic opportunities that directly address poverty reduction and crime prevention.
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-lg border-t-4 border-yellow-500">
+                    <div class="text-yellow-600 text-4xl font-bold mb-4">06</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Preserve Business Space</h3>
+                    <p class="text-gray-600">
+                        Protecting the small business space for future generations of South African entrepreneurs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Team Section -->
+    <div id="team" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our <span class="text-yellow-600">Management Team</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    The dedicated professionals implementing the RTBCDM across South Africa
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md transition duration-300 transform hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center">
+                        <img src="images/elsimage.jpg" alt="Team member" class="h-full w-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Principal Service Provider</h3>
+                        <p class="text-gray-600 mb-4">National Leadership</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-500 hover:text-yellow-600">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-yellow-600">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md transition duration-300 transform hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center">
+                        <img src="images/jairo.jpg" alt="Team member" class="h-full w-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Main Service Provider</h3>
+                        <p class="text-gray-600 mb-4">Regional Coordination</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-500 hover:text-yellow-600">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-yellow-600">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md transition duration-300 transform hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center">
+                        <img src="images/mwabonje-.jpg" alt="Team member" class="h-full w-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Block Service Provider</h3>
+                        <p class="text-gray-600 mb-4">Local Implementation</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-500 hover:text-yellow-600">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-yellow-600">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md transition duration-300 transform hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center">
+                        <img src="images/mikhail.jpg" alt="Team member" class="h-full w-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Area Facilitator</h3>
+                        <p class="text-gray-600 mb-4">Community Engagement</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-500 hover:text-yellow-600">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-yellow-600">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Structure Info -->
+            <div id="structure" class="mt-16 bg-white p-8 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Our Organizational Structure</h3>
+                <p class="text-gray-600 mb-6">
+                    SABCDA operates through a structured network of service providers at different levels to ensure effective implementation of the RTBCDM across South Africa:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Principal Service Providers</strong> - National leadership</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Main Service Providers</strong> - Regional coordination</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>National Service Providers</strong> - Countrywide implementation</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Block Service Providers</strong> - Provincial coordination</p>
+                        </li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Metropolitan/District Service Providers</strong> - Local government areas</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Area Facilitators</strong> - Community-level engagement</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Service Centers</strong> - Operational hubs</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-5 w-5 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Agents & Clients</strong> - Grassroots implementation</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Back to Top Button -->
+<button id="backToTop" aria-label="Back to Top">↑
+  <span class="tooltip-text">Back to Top</span>
+</button>
+
+<style>
+  #backToTop {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    display: none;
+    z-index: 100;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    font-size: 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+    /* Position relative to position tooltip */
+    position: fixed;
+  }
+
+  #backToTop:hover {
+    background-color: #0056b3;
+  }
+
+  /* Tooltip container */
+  #backToTop .tooltip-text {
+    visibility: hidden;
+    width: 100px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 6px 8px;
+    position: absolute;
+    bottom: 125%; /* Position above the button */
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 101;
+  }
+
+  /* Tooltip arrow */
+  #backToTop .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%; /* Arrow at the bottom of tooltip */
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: black transparent transparent transparent;
+  }
+
+  /* Show tooltip on hover */
+  #backToTop:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const backToTopBtn = document.getElementById("backToTop");
+
+  window.onscroll = function() {
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+      backToTopBtn.style.display = "block";
+    } else {
+      backToTopBtn.style.display = "none";
+    }
+  };
+
+  backToTopBtn.addEventListener("click", function() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+</script>
+
+
+<!-- Programs Page Content -->
+<div class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Hero Section for Programs Page -->
+    <div id="model" class="relative h-96 overflow-hidden bg-gray-900">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" 
+             alt="Business meeting" 
+             class="w-full h-full object-cover opacity-70">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Our <span class="text-yellow-400">Programs</span></h1>
+                <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto">
+                    Transforming communities through sustainable economic development initiatives
+                </p>
+            </div>
+        </div>
+    </div>
+
+        
+       <div class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Comprehensive initiatives designed to create <span class="text-yellow-600">sustainable businesses and community development structures.</span></h2>
+            </p>
+        </div>
+        
+        <!-- Sliding Cards -->
+        <div class="space-y-16">
+            <!-- Card 1 - Community Shops -->
+            <div class="slide-in-left">
+                <div class="card-container">
+                    <div class="card-main card-hover-effect grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-xl overflow-hidden shadow-lg transition duration-300 transform">
+                        <div class="h-96">
+                            <img src="images/shop.jpg">
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Community Shops Establishment</h3>
+                            <p class="text-gray-600 mb-6">
+                                Developing local spazza shops into sustainable businesses that serve as distribution points for quality products while preserving the small business space for future generations.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Twelve ward spazza shops developed as agents and distributors</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Access to Zenzele Wholesale for bulk buying</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Business mentorship and training programs</span>
+                                </li>
+                            </ul>
+                            <button class="learn-more-btn inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                                Learn More
+                                <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Expanded Content -->
+                    <div class="card-expanded hidden bg-gray-50 p-8 rounded-b-xl border-t border-gray-200">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-4">Implementation Process</h4>
+                                <p class="text-gray-600 mb-4">
+                                    Our Community Shops program follows a structured 6-month implementation process:
+                                </p>
+                                <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                    <li>Community needs assessment and shop selection</li>
+                                    <li>Business registration and compliance setup</li>
+                                    <li>Inventory management system implementation</li>
+                                    <li>Owner training and mentorship program</li>
+                                    <li>Supply chain integration with Zenzele Wholesale</li>
+                                    <li>Ongoing monitoring and support</li>
+                                </ol>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-4">Success Metrics</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Revenue Growth</p>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                                            <div class="bg-yellow-600 h-2.5 rounded-full" style="width: 78%"></div>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mt-1">Average 78% increase in monthly revenue</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Job Creation</p>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                                            <div class="bg-yellow-600 h-2.5 rounded-full" style="width: 65%"></div>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mt-1">65% of shops hired at least 1 additional employee</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Community Impact</p>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                                            <div class="bg-yellow-600 h-2.5 rounded-full" style="width: 92%"></div>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mt-1">92% of community members report improved access to goods</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="close-expanded mt-6 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-yellow-700 bg-yellow-100 hover:bg-yellow-200 transition duration-300">
+                            Close Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 - Business Forums -->
+            <div class="slide-in-right">
+                <div class="card-container">
+                    <div class="card-main card-hover-effect grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-xl overflow-hidden shadow-lg transition duration-300 transform">
+                        <div class="h-96 md:order-last">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Business forum" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 md:order-first">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Business & Community Development Forums</h3>
+                            <p class="text-gray-600 mb-6">
+                                Establishing platforms for local entrepreneurs and community leaders to collaborate, share knowledge, and access development opportunities through structured forums.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Weekly business and jobs opportunity presentations</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Monthly three-day development seminars</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Regular outreach programs and exhibitions</span>
+                                </li>
+                            </ul>
+                            <button class="learn-more-btn inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                                Learn More
+                                <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Expanded Content -->
+                    <div class="card-expanded hidden bg-gray-50 p-8 rounded-b-xl border-t border-gray-200">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-4">Forum Structure</h4>
+                                <p class="text-gray-600 mb-4">
+                                    Our Business & Community Development Forums operate on a tiered structure:
+                                </p>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <svg class="flex-shrink-0 h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span><strong>Weekly Meetups:</strong> Local networking and opportunity sharing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <svg class="flex-shrink-0 h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span><strong>Monthly Seminars:</strong> Deep-dive training sessions</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <svg class="flex-shrink-0 h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span><strong>Quarterly Summits:</strong> Regional collaboration events</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <svg class="flex-shrink-0 h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span><strong>Annual Conference:</strong> National best practice sharing</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-4">Recent Forum Topics</h4>
+                                <div class="space-y-4">
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold text-yellow-600">Digital Marketing for Small Businesses</p>
+                                        <p class="text-sm text-gray-600">Presented by Google South Africa</p>
+                                    </div>
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold text-yellow-600">Accessing Government Tenders</p>
+                                        <p class="text-sm text-gray-600">Workshop by Department of Small Business Development</p>
+                                    </div>
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold text-yellow-600">Financial Management Fundamentals</p>
+                                        <p class="text-sm text-gray-600">Training by Standard Bank Business Banking</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="close-expanded mt-6 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-yellow-700 bg-yellow-100 hover:bg-yellow-200 transition duration-300">
+                            Close Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 - Independent Contractors -->
+            <div class="slide-in-left">
+                <div class="card-container">
+                    <div class="card-main card-hover-effect grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-xl overflow-hidden shadow-lg transition duration-300 transform">
+                        <div class="h-96">
+                            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Training session" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Independent Contractors & Service Providers Development</h3>
+                            <p class="text-gray-600 mb-6">
+                                Recruiting and developing aspiring entrepreneurs, small business owners, and community leaders to become independent contractors and service providers within their communities.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Business skills training and compliance facilitation</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Corporate branding and social media marketing assistance</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span>Equipment and machinery facilitation</span>
+                                </li>
+                            </ul>
+                            <button class="learn-more-btn inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                                Learn More
+                                <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Expanded Content -->
+                    <div class="card-expanded hidden bg-gray-50 p-8 rounded-b-xl border-t border-gray-200">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-4">Development Pathways</h4>
+                                <p class="text-gray-600 mb-4">
+                                    We offer three specialized development pathways for independent contractors:
+                                </p>
+                                <div class="space-y-4">
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold text-yellow-600">Technical Services</p>
+                                        <p class="text-sm text-gray-600">Plumbers, electricians, builders, and other trades</p>
+                                    </div>
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold text-yellow-600">Professional Services</p>
+                                        <p class="text-sm text-gray-600">Consultants, marketers, IT professionals</p>
+                                    </div>
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold text-yellow-600">Community Services</p>
+                                        <p class="text-sm text-gray-600">Childcare, eldercare, community health workers</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-4">Success Stories</h4>
+                                <div class="space-y-4">
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold">Thando's Plumbing</p>
+                                        <p class="text-sm text-gray-600">Started with basic tools, now employs 5 technicians and has municipal contracts</p>
+                                    </div>
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold">MaKhumalo Catering</p>
+                                        <p class="text-sm text-gray-600">From home kitchen to supplying 3 corporate cafeterias</p>
+                                    </div>
+                                    <div class="p-4 bg-white rounded-lg shadow">
+                                        <p class="font-semibold">Digital Roots</p>
+                                        <p class="text-sm text-gray-600">Community IT support now managing websites for 12 local businesses</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="close-expanded mt-6 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-yellow-700 bg-yellow-100 hover:bg-yellow-200 transition duration-300">
+                            Close Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-container {
+        transition: all 0.3s ease;
+    }
+    
+    .card-expanded {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease, padding 0.3s ease;
+    }
+    
+    .card-expanded.active {
+        max-height: 1000px; /* Adjust based on your content */
+        display: block;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Learn More button functionality
+        const learnMoreButtons = document.querySelectorAll('.learn-more-btn');
+        const closeButtons = document.querySelectorAll('.close-expanded');
+        
+        learnMoreButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const cardContainer = this.closest('.card-container');
+                const expandedContent = cardContainer.querySelector('.card-expanded');
+                
+                // Close all other expanded cards first
+                document.querySelectorAll('.card-expanded').forEach(item => {
+                    if (item !== expandedContent) {
+                        item.classList.remove('active');
+                        item.previousElementSibling.classList.remove('rounded-b-none');
+                    }
+                });
+                
+                // Toggle current card
+                expandedContent.classList.toggle('active');
+                cardContainer.querySelector('.card-main').classList.toggle('rounded-b-none');
+                
+                // Scroll to the expanded content if it's not fully visible
+                expandedContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+        
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const expandedContent = this.closest('.card-expanded');
+                expandedContent.classList.remove('active');
+                expandedContent.previousElementSibling.classList.remove('rounded-b-none');
+            });
+        });
+    });
+</script>
+   
+
+<!-- RTBCDM Model Section -->
+    <div id="RTBCDM" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+            <div class="mb-12 lg:mb-0">
+                <span class="inline-block px-3 py-1 text-sm font-semibold text-yellow-800 bg-yellow-200 rounded-full mb-4">Flagship Program</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Rural, Township, Business and Community Development Model <span class="text-yellow-600">(RTBCDM)</span></h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    Our comprehensive framework for economic empowerment addresses the unique challenges faced by South African communities through a multi-pronged approach.
+                </p>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="ml-3 text-gray-700"><strong>Holistic Approach:</strong> Combines business development with community empowerment</p>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="ml-3 text-gray-700"><strong>Scalable Model:</strong> Implemented through district/metropolitan structures</p>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="ml-3 text-gray-700"><strong>Proven Success:</strong> Currently operational in the City of Johannesburg Metropolitan</p>
+                    </div>
+                </div>
+                <a href="#rtbcdm-details" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                    Learn About Implementation
+                    <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+            <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Community development" 
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 text-white">
+                    <h3 class="text-xl font-bold mb-2">RTBCDM in Action</h3>
+                    <p>Creating sustainable opportunities in townships and rural areas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expanded Details Section -->
+        <div id="rtbcdm-details" class="mt-16 pt-16 border-t border-gray-200">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Deeper Dive into RTBCDM</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        The RTBCDM model has been carefully designed to create sustainable impact through these key components:
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Community Engagement:</strong> Local stakeholders are involved at every stage of development</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Capacity Building:</strong> Training programs for entrepreneurs and local leaders</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Resource Mobilization:</strong> Connecting communities with funding and technical resources</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gray-800 hover:bg-gray-900 transition duration-300">
+                        Contact Us for Implementation
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                    <img src="images/comm.jpg" 
+                         alt="Community meeting" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Community Partnerships</h3>
+                        <p>Working together to build sustainable local economies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Spazza Shop Development Section -->
+    <div id="spazza" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4"><span class="text-yellow-600">Spazza Shop</span> Development Program</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Preserving the small business space for future generations of South African entrepreneurs
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="order-last md:order-first">
+                    <div class="relative rounded-xl overflow-hidden shadow-lg h-96">
+                        <img src="images/tiger.jpg" 
+                             alt="Spazza shop" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">Zenzele Wholesale</h3>
+                            <p>Supporting local spazza shops with bulk buying power</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Transforming Informal Trade</h3>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our Spazza Shop Development Program addresses the economic challenges faced by local small businesses competing with foreign-owned enterprises. Through this initiative, we:
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Develop twelve ward spazza shops as agents and distributors</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Provide access to Zenzele Wholesale for bulk buying facilitation</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Offer comprehensive mentorship services including business skills training</p>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                        Join Spazza Program
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mentorship Services -->
+            <div id="mentorship" class="bg-yellow-50 rounded-xl p-8 md:p-12 shadow-inner">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">Spazza Shops <span class="text-yellow-600">Mentorship Services</span></h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-graduation-cap text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Business Skills Training</h4>
+                        <p class="text-gray-600">Essential training for spazza shop owners to manage and grow their businesses</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-file-contract text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Compliance Facilitation</h4>
+                        <p class="text-gray-600">Assistance with all regulatory requirements and business documentation</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-bullhorn text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Social Media Marketing</h4>
+                        <p class="text-gray-600">Guidance on leveraging digital platforms to increase customer reach</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-boxes text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Bulk Buying Facilitation</h4>
+                        <p class="text-gray-600">Access to wholesale purchasing through Zenzele Wholesale</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-piggy-bank text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Savings & Investment</h4>
+                        <p class="text-gray-600">Financial planning services to help grow business capital</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-book text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Bookkeeping Services</h4>
+                        <p class="text-gray-600">Professional support for maintaining accurate financial records</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Enterprise Section -->
+    <div id="community" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4"><span class="text-yellow-600">Community Owned</span> Enterprise Program</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Creating sustainable businesses that are owned by and benefit local communities
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Collective Ownership, Collective Benefit</h3>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our Community Owned Enterprise program establishes businesses that are owned and operated by community members, ensuring that profits stay within the local economy.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Local Empowerment:</strong> Businesses are owned by community development organizations</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Job Creation:</strong> Provides sustainable employment opportunities for community members</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Wealth Retention:</strong> Keeps financial resources circulating within the community</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                        Start a Community Enterprise
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                    <img src="images/store.jpg" 
+                         alt="Community enterprise" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Community Shop</h3>
+                        <p>A successful community-owned retail outlet in Johannesburg</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enterprise Types -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Types of <span class="text-yellow-600">Community Enterprises</span></h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 border-t-4 border-yellow-500">
+                        <h4 class="text-lg font-bold text-gray-900 mb-3">Retail & Distribution</h4>
+                        <p class="text-gray-600">Community shops and distribution networks for essential goods</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 border-t-4 border-yellow-500">
+                        <h4 class="text-lg font-bold text-gray-900 mb-3">Service Providers</h4>
+                        <p class="text-gray-600">Businesses offering services like printing, repairs, and maintenance</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 border-t-4 border-yellow-500">
+                        <h4 class="text-lg font-bold text-gray-900 mb-3">Manufacturing</h4>
+                        <p class="text-gray-600">Small-scale production of goods for local and regional markets</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Business Forums Section -->
+    <div id="business" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4"><span class="text-yellow-600">Business & Community</span> Development Forums</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Platforms for collaboration, knowledge sharing, and collective problem solving
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="order-last md:order-first">
+                    <div class="relative rounded-xl overflow-hidden shadow-lg h-96">
+                        <img src="images/divinetechygirl-.jpg" 
+                             alt="Business forum meeting" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">Weekly Forum Meeting</h3>
+                            <p>Entrepreneurs and community leaders sharing ideas</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Connecting Entrepreneurs & Leaders</h3>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our Business and Community Development Forums bring together local entrepreneurs, small business owners, and community leaders to:
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Share business opportunities and challenges</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Access training and development sessions</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Develop collective solutions to community challenges</p>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                        Find a Forum Near You
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Forum Schedule -->
+            <div class="bg-yellow-50 rounded-xl p-8 md:p-12 shadow-inner">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">Forum <span class="text-yellow-600">Schedule</span></h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-yellow-100">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-yellow-800 uppercase tracking-wider">Day</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-yellow-800 uppercase tracking-wider">Focus Area</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-yellow-800 uppercase tracking-wider">Time</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Monday</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-600">Business & Jobs Opportunity Presentations</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-600">10:00 - 12:00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Tuesday</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-600">Construction & Distribution Development</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-600">14:00 - 16:00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Thursday</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-600">Basic Bookkeeping & Fundraising</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-600">10:00 - 12:00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Weekends</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-600">Outreaches, Seminars & Exhibitions</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-600">Various Times</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page Content -->
+<div class="bg-white">
+    <!-- Hero Section for Services Page -->
+    <div class="relative h-96 overflow-hidden bg-gray-900">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" 
+             alt="Consulting meeting" 
+             class="w-full h-full object-cover opacity-70">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Our <span class="text-yellow-400">Services</span></h1>
+                <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto">
+                    Comprehensive support to empower businesses and community organizations
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Detailed Services Sections -->
+    <!-- Business Consulting Detail -->
+    <div id="consulting" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <span class="inline-block px-3 py-1 text-sm font-semibold text-yellow-800 bg-yellow-200 rounded-full mb-4">Core Service</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Business <span class="text-yellow-600">Consulting</span></h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our expert consultants provide comprehensive guidance to help your business or community organization establish, grow, and comply with all regulatory requirements.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Compliance Services:</strong> Ensure your business meets all legal requirements </p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Marketing Assistance:</strong> Professional branding and marketing assistance</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Document Preparation:</strong> Professional drafting of business documents</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                        Request Consultation
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                    <img src="images/techygir.jpg" 
+                         alt="Business consultation" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Expert Guidance</h3>
+                        <p>One-on-one consulting sessions tailored to your needs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Training & Development Detail -->
+    <div id="training" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="order-last md:order-first mb-12 lg:mb-0">
+                    <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                        <img src="images/fotografias.jpg" 
+                             alt="Training session" 
+                             class="w-full h-full object-cover mt-12">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">Skills Development</h3>
+                            <p>Practical training for entrepreneurs and community leaders</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="inline-block px-3 py-1 text-sm font-semibold text-yellow-800 bg-yellow-200 rounded-full mb-4">Capacity Building</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Training & <span class="text-yellow-600">Development</span></h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our comprehensive training programs equip entrepreneurs and community leaders with practical skills to grow their businesses and organizations.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                                <svg class="h-5 w-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                                Weekly Sessions
+                            </h4>
+                            <p class="text-gray-600 text-sm">Monday, Wednesday, Friday business training</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                                <svg class="h-5 w-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                                Specialized Training
+                            </h4>
+                            <p class="text-gray-600 text-sm">Thursday bookkeeping & fundraising</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                                <svg class="h-5 w-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                                Practical Workshops
+                            </h4>
+                            <p class="text-gray-600 text-sm">Hands-on business skills development</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                                <svg class="h-5 w-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                                Awareness Programs
+                            </h4>
+                            <p class="text-gray-600 text-sm">Community outreach and education</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                        View Training Schedule
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fundraising Assistance Detail -->
+    <div id="fundraising" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <span class="inline-block px-3 py-1 text-sm font-semibold text-yellow-800 bg-yellow-200 rounded-full mb-4">Financial Support</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Fundraising <span class="text-yellow-600">Assistance</span></h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        We provide multiple avenues for financial support to help businesses and individuals overcome economic challenges and grow sustainably.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-bold text-gray-900 mb-2">Emergency Loans</h4>
+                            <p class="text-gray-600 mb-2">Access up to R1000 at 10% interest for urgent financial needs</p>
+                            <p class="text-sm text-gray-500">Processing within 24 hours</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-bold text-gray-900 mb-2">Short-term Loans</h4>
+                            <p class="text-gray-600 mb-2">Borrow up to R10,000 for business growth opportunities</p>
+                            <p class="text-sm text-gray-500">Flexible repayment terms</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-bold text-gray-900 mb-2">Funding Facilitation</h4>
+                            <p class="text-gray-600 mb-2">Assistance connecting with financial institutions and investors</p>
+                            <p class="text-sm text-gray-500">Personal, business and organizational funding</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                        Apply for Funding
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                    <img src="images/cottonbro.jpg" 
+                         alt="Financial discussion" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Financial Solutions</h3>
+                        <p>Tailored to your specific business needs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tendering Support Detail -->
+    <div id="tender" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="order-last md:order-first mb-12 lg:mb-0">
+                    <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                        <img src="images/tender.jpg" 
+                             alt="Tender documents" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <h3 class="text-xl font-bold mb-2">Tender Success</h3>
+                            <p>Professional support through the bidding process</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="inline-block px-3 py-1 text-sm font-semibold text-yellow-800 bg-yellow-200 rounded-full mb-4">Business Growth</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Tendering <span class="text-yellow-600">Support</span></h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our tendering assistance services help small businesses navigate the complex world of government and corporate procurement opportunities.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Tender Documentation:</strong> Professional preparation of all required documents (R500 once-off fee)</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Bid Analysis:</strong> Expert review of tender specifications and requirements</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-100 text-yellow-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700"><strong>Compliance Check:</strong> Ensure your submission meets all criteria</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                        Get Tender Support
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Benefits Section -->
+    <div class="py-20 bg-yellow-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Service <span class="text-white">Benefits</span></h2>
+                <p class="text-xl max-w-3xl mx-auto">
+                    How our services create value for entrepreneurs and community organizations
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white bg-opacity-10 rounded-lg p-8 backdrop-filter backdrop-blur-sm">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-white bg-opacity-20 text-white mb-6 mx-auto">
+                        <i class="fas fa-chart-line text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">Business Growth</h3>
+                    <p class="text-center">
+                        Our services are designed to help your business or organization grow sustainably and compete effectively in the marketplace.
+                    </p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 rounded-lg p-8 backdrop-filter backdrop-blur-sm">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-white bg-opacity-20 text-white mb-6 mx-auto">
+                        <i class="fas fa-users text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">Community Impact</h3>
+                    <p class="text-center">
+                        By strengthening local businesses and organizations, we create jobs and opportunities that benefit entire communities.
+                    </p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 rounded-lg p-8 backdrop-filter backdrop-blur-sm">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-white bg-opacity-20 text-white mb-6 mx-auto">
+                        <i class="fas fa-hand-holding-heart text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">Financial Support</h3>
+                    <p class="text-center">
+                        Access to funding and financial services helps overcome barriers to growth and sustainability.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Access Our Services?</h2>
+            <p class="text-xl mb-10 max-w-3xl mx-auto">
+                Whether you need business consulting, training, funding, or tendering support, our team is ready to help you succeed.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+            
+                <a href="#contact" class="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-gray-900 transition duration-300 text-lg">
+                    Contact Our Team
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+   <!-- Partners Page Content -->
+<div class="bg-white">
+    <!-- Hero Section for Partners Page -->
+    <div class="relative h-96 overflow-hidden bg-gray-900">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" 
+             alt="Partners shaking hands" 
+             class="w-full h-full object-cover opacity-70">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Our <span class="text-yellow-400">Partners</span></h1>
+                <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto">
+                    Strategic alliances that amplify our community impact
+                </p>
+            </div>
+        </div>
+    </div>
+
+   
+    <!-- Partners Introduction -->
+    <div id="partners" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Strategic <span class="text-yellow-600">Partnerships</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We collaborate with organizations across sectors to maximize our impact in community development
+                </p>
+            </div>
+            
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center mb-16">
+                <div class="mb-12 lg:mb-0">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Building Strong Alliances</h3>
+                    <p class="text-lg text-gray-600 mb-6">
+                        SABCDA recognizes that sustainable community development requires collaboration across sectors. Our partners include government agencies, private sector corporations, development institutions, and community-based organizations.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Through these strategic partnerships, we're able to leverage resources, share expertise, and create opportunities that no single organization could achieve alone.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition duration-300">
+                        Become a Partner
+                        <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-2xl h-96">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Partnership meeting" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Partnership in Action</h3>
+                        <p>Collaborating for community development</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Partners Grid --
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Our <span class="text-yellow-600">Partners</span></h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-md flex items-center justify-center h-40 hover:shadow-lg transition duration-300">
+                        <img src="https://via.placeholder.com/150x80?text=Government" alt="Government Partner" class="max-h-16">
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md flex items-center justify-center h-40 hover:shadow-lg transition duration-300">
+                        <img src="https://via.placeholder.com/150x80?text=Corporate" alt="Corporate Partner" class="max-h-16">
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md flex items-center justify-center h-40 hover:shadow-lg transition duration-300">
+                        <img src="https://via.placeholder.com/150x80?text=Development" alt="Development Partner" class="max-h-16">
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md flex items-center justify-center h-40 hover:shadow-lg transition duration-300">
+                        <img src="https://via.placeholder.com/150x80?text=Financial" alt="Financial Partner" class="max-h-16">
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md flex items-center justify-center h-40 hover:shadow-lg transition duration-300">
+                        <img src="https://via.placeholder.com/150x80?text=Community" alt="Community Partner" class="max-h-16">
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md flex items-center justify-center h-40 hover:shadow-lg transition duration-300">
+                        <img src="https://via.placeholder.com/150x80?text=Education" alt="Education Partner" class="max-h-16">
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md flex items-center justify-center h-40 hover:shadow-lg transition duration-300">
+                        <img src="https://via.placeholder.com/150x80?text=Religious" alt="Religious Partner" class="max-h-16">
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md flex items-center justify-center h-40 hover:shadow-lg transition duration-300">
+                        <img src="https://via.placeholder.com/150x80?text=International" alt="International Partner" class="max-h-16">
+                    </div>
+                </div>
+            </div>--->
+            
+            <!-- Partnership Benefits -->
+            <div class="bg-yellow-50 rounded-xl p-8 md:p-12 shadow-inner">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">Partnership <span class="text-yellow-600">Benefits</span></h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-bullseye text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Amplified Impact</h4>
+                        <p class="text-gray-600">Combine resources and expertise to create greater community transformation</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-network-wired text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Network Access</h4>
+                        <p class="text-gray-600">Connect with our extensive network of community organizations and businesses</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-chart-line text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Market Opportunities</h4>
+                        <p class="text-gray-600">Access new markets through our community distribution networks</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">CSR Fulfillment</h4>
+                        <p class="text-gray-600">Achieve your corporate social responsibility objectives through meaningful programs</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-lightbulb text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Innovation</h4>
+                        <p class="text-gray-600">Co-create innovative solutions to community challenges</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600 mb-4">
+                            <i class="fas fa-medal text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Recognition</h4>
+                        <p class="text-gray-600">Gain visibility as a leader in community development</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- News Page Content -->
+<div id="news" class="bg-white">
+    <!-- Hero Section for News Page -->
+    <div class="relative h-96 overflow-hidden bg-gray-900">
+        <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" 
+             alt="Newspapers" 
+             class="w-full h-full object-cover opacity-70">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">News & <span class="text-yellow-400">Updates</span></h1>
+                <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto">
+                    Stay informed about our latest initiatives and success stories
+                </p>
+            </div>
+        </div>
+    </div>
+
+    
+   
+    <!-- News Section -->
+<div class="grid md:grid-cols-3 gap-8 mb-12 m-16">
+    <!-- News Item 1 -->
+    <div class="news-card-container bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 transform hover:-translate-y-2">
+        <div class="news-card-main">
+            <div class="h-48 bg-gray-200 flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                     alt="News image" 
+                     class="h-full w-full object-cover">
+            </div>
+            <div class="p-6">
+                <div class="flex items-center text-sm text-gray-500 mb-2">
+                    <span>June 15, 2025</span>
+                    <span class="mx-2">•</span>
+                    <span>Program Update</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">50 New Spazza Shops Launched in Gauteng</h3>
+                <p class="text-gray-600 mb-4">
+                    Our Spazza Shop Development Program has expanded to 50 new locations across Gauteng, creating over 200 jobs...
+                </p>
+                <button class="read-more-btn inline-flex items-center text-yellow-600 hover:text-yellow-700 font-medium">
+                    Read More
+                    <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Expanded Content -->
+        <div class="news-card-expanded hidden p-6 bg-gray-50 border-t border-gray-200">
+            <h4 class="font-bold text-gray-900 mb-3">Full Story Details</h4>
+            <p class="text-gray-600 mb-4">
+                The Spazza Shop Development Program has successfully launched 50 new locations across Gauteng province, 
+                with a focus on townships in Johannesburg, Pretoria, and Ekurhuleni. This expansion has created 217 
+                permanent jobs and provides business opportunities for local entrepreneurs.
+            </p>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="bg-white p-3 rounded-lg shadow-sm">
+                    <p class="text-sm font-medium text-gray-500">Locations</p>
+                    <p class="text-lg font-bold text-yellow-600">50</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow-sm">
+                    <p class="text-sm font-medium text-gray-500">Jobs Created</p>
+                    <p class="text-lg font-bold text-yellow-600">217</p>
+                </div>
+            </div>
+            <p class="text-gray-600 mb-4">
+                Each shop receives comprehensive support including business training, inventory management systems, 
+                and access to wholesale purchasing through our Zenzele Wholesale partnership.
+            </p>
+            <button class="close-expanded-btn text-sm text-yellow-600 hover:text-yellow-700 font-medium">
+                Close Story
+            </button>
+        </div>
+    </div>
+    
+    <!-- News Item 2 -->
+    <div class="news-card-container bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 transform hover:-translate-y-2">
+        <div class="news-card-main">
+            <div class="h-48 bg-gray-200 flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                     alt="News image" 
+                     class="h-full w-full object-cover">
+            </div>
+            <div class="p-6">
+                <div class="flex items-center text-sm text-gray-500 mb-2">
+                    <span>May 28, 2025</span>
+                    <span class="mx-2">•</span>
+                    <span>Partnership</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">New Partnership with Major Retailer Announced</h3>
+                <p class="text-gray-600 mb-4">
+                    SABCDA has formed a strategic partnership with a major South African retailer to supply products to community shops...
+                </p>
+                <button class="read-more-btn inline-flex items-center text-yellow-600 hover:text-yellow-700 font-medium">
+                    Read More
+                    <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Expanded Content -->
+        <div class="news-card-expanded hidden p-6 bg-gray-50 border-t border-gray-200">
+            <h4 class="font-bold text-gray-900 mb-3">Partnership Details</h4>
+            <p class="text-gray-600 mb-4">
+                We're proud to announce our new partnership with ShopRight, one of South Africa's largest retail chains. 
+                This 3-year agreement will provide our community shops with access to over 200 high-demand products at 
+                wholesale prices, with special discounts for our members.
+            </p>
+            <ul class="space-y-2 mb-4">
+                <li class="flex items-start">
+                    <svg class="flex-shrink-0 h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>200+ products available at wholesale prices</span>
+                </li>
+                <li class="flex items-start">
+                    <svg class="flex-shrink-0 h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>Exclusive 5% additional discount for SABCDA members</span>
+                </li>
+                <li class="flex items-start">
+                    <svg class="flex-shrink-0 h-5 w-5 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>Weekly delivery services to all participating shops</span>
+                </li>
+            </ul>
+            <button class="close-expanded-btn text-sm text-yellow-600 hover:text-yellow-700 font-medium">
+                Close Story
+            </button>
+        </div>
+    </div>
+    
+    <!-- News Item 3 -->
+    <div class="news-card-container bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300 transform hover:-translate-y-2">
+        <div class="news-card-main">
+            <div class="h-48 bg-gray-200 flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                     alt="News image" 
+                     class="h-full w-full object-cover">
+            </div>
+            <div class="p-6">
+                <div class="flex items-center text-sm text-gray-500 mb-2">
+                    <span>May 10, 2025</span>
+                    <span class="mx-2">•</span>
+                    <span>Success Story</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Community Enterprise Creates 30 Jobs in Eastern Cape</h3>
+                <p class="text-gray-600 mb-4">
+                    A community-owned enterprise supported by SABCDA has created 30 sustainable jobs in a rural Eastern Cape community...
+                </p>
+                <button class="read-more-btn inline-flex items-center text-yellow-600 hover:text-yellow-700 font-medium">
+                    Read More
+                    <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Expanded Content -->
+        <div class="news-card-expanded hidden p-6 bg-gray-50 border-t border-gray-200">
+            <h4 class="font-bold text-gray-900 mb-3">Success Story Details</h4>
+            <p class="text-gray-600 mb-4">
+                The Mthatha Community Food Hub, established with support from SABCDA's Community Owned Enterprise Program, 
+                has become a thriving business that employs 30 local residents. The hub combines a grocery store, 
+                bakery, and catering service, serving over 500 families in the area.
+            </p>
+            <div class="mb-4">
+                <p class="font-medium text-gray-700 mb-1">Impact Achieved:</p>
+                <ul class="list-disc list-inside text-gray-600 space-y-1">
+                    <li>30 full-time jobs created (60% women, 40% youth)</li>
+                    <li>R1.2 million in annual revenue in first year</li>
+                    <li>15% of profits reinvested in community projects</li>
+                </ul>
+            </div>
+            <p class="text-gray-600">
+                "This enterprise has transformed our community," says manager Nosipho Dlamini. "We're not just a business - 
+                we're a hub for economic activity and skills development."
+            </p>
+            <button class="close-expanded-btn text-sm text-yellow-600 hover:text-yellow-700 font-medium">
+                Close Story
+            </button>
+        </div>
+    </div>
+</div>
+
+
+        <!-- Newsletter Subscription Form -->
+<div class="bg-yellow-50 rounded-xl p-8 md:p-12 shadow-inner">
+    <div class="max-w-3xl mx-auto text-center">
+        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Stay <span class="text-yellow-600">Updated</span></h3>
+        <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+            Subscribe to our newsletter to receive the latest news and updates
+        </p>
+        <form action="mailto:maskkulebc@gmail.com" method="post" enctype="text/plain" class="mt-6 sm:flex max-w-md mx-auto">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" name="email" type="email" required 
+                   class="w-full px-5 py-3 border border-gray-300 shadow-sm placeholder-gray-400 focus:ring-yellow-500 focus:border-yellow-500 sm:max-w-xs rounded-md" 
+                   placeholder="Enter your email">
+            <div class="mt-3 rounded-md shadow sm:mt-0 sm:ml-3 sm:flex-shrink-0">
+                <button type="submit" class="w-full flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                    Subscribe
+                </button>
+            </div>
+        </form>
+        
+        <!-- Success Message (hidden by default) -->
+        <div id="newsletter-success" class="hidden mt-4 p-4 bg-green-50 text-green-700 rounded-lg">
+            <svg class="h-5 w-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            Thank you for subscribing to our newsletter!
+        </div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+
+<!-- Contact Page Content -->
+<div id="contact" class="bg-white">
+    <!-- Hero Section for Contact Page -->
+    <div class="relative h-96 overflow-hidden bg-gray-900">
+        <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" 
+             alt="Contact us" 
+             class="w-full h-full object-cover opacity-70">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Contact <span class="text-yellow-400">Us</span></h1>
+                <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto">
+                    Get in touch with our team for more information
+                </p>
+            </div>
+        </div>
+    </div>
+
+   
+    <!-- Contact Section -->
+    <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16">
+                <!-- Contact Form -->
+              <div class="mb-12 lg:mb-0">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Send Us a <span class="text-yellow-600">Message</span></h2>
+    <form class="space-y-6">
+        <!-- Name Field -->
+        <div class="relative">
+            <input 
+                type="text" 
+                name="name" 
+                id="name" 
+                autocomplete="name" 
+                class="py-3 px-4 block w-full shadow-sm focus:ring-yellow-500 focus:border-yellow-500 border-gray-300 rounded-md peer placeholder-transparent"
+                placeholder=" "
+            />
+            <label 
+                for="name" 
+                class="absolute left-4 -top-2.5 bg-white px-1 text-sm font-medium text-gray-700 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-3.5 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-gray-700 peer-focus:bg-white"
+            >
+                Your Name
+            </label>
+            <div class="mt-1 text-xs text-gray-500 peer-focus:text-yellow-600">We'll never share your information</div>
+        </div>
+        
+        <!-- Email Field -->
+        <div class="relative">
+            <input 
+                id="email" 
+                name="email" 
+                type="email" 
+                autocomplete="email" 
+                class="py-3 px-4 block w-full shadow-sm focus:ring-yellow-500 focus:border-yellow-500 border-gray-300 rounded-md peer placeholder-transparent"
+                placeholder=" "
+                required
+            />
+            <label 
+                for="email" 
+                class="absolute left-4 -top-2.5 bg-white px-1 text-sm font-medium text-gray-700 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-3.5 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-gray-700 peer-focus:bg-white"
+            >
+                Email Address
+            </label>
+            <div class="mt-1 text-xs text-gray-500 peer-focus:text-yellow-600">We'll need this to respond to you</div>
+        </div>
+        
+        <!-- Phone Field -->
+        <div class="relative">
+            <input 
+                type="tel" 
+                name="phone" 
+                id="phone" 
+                autocomplete="tel" 
+                class="py-3 px-4 block w-full shadow-sm focus:ring-yellow-500 focus:border-yellow-500 border-gray-300 rounded-md peer placeholder-transparent"
+                placeholder=" "
+            />
+            <label 
+                for="phone" 
+                class="absolute left-4 -top-2.5 bg-white px-1 text-sm font-medium text-gray-700 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-3.5 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-gray-700 peer-focus:bg-white"
+            >
+                Phone Number
+            </label>
+            <div class="mt-1 text-xs text-gray-500 peer-focus:text-yellow-600">Optional but helpful for quick responses</div>
+        </div>
+        
+        <!-- Subject Field -->
+        <div class="relative">
+            <select 
+                id="subject" 
+                name="subject" 
+                class="py-3 px-4 block w-full shadow-sm focus:ring-yellow-500 focus:border-yellow-500 border-gray-300 rounded-md peer appearance-none bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNoZXZyb24tZG93biI+PHBhdGggZD0ibTYgOSA2IDYgNi02Ii8+PC9zdmc+')] bg-no-repeat bg-[right_1rem_center] bg-[length:1.25rem_1.25rem]"
+            >
+                <option value="" disabled selected hidden></option>
+                <option>General Inquiry</option>
+                <option>Program Information</option>
+                <option>Partnership Opportunity</option>
+                <option>Service Request</option>
+                <option>Other</option>
+            </select>
+            <label 
+                for="subject" 
+                class="absolute left-4 -top-2.5 bg-white px-1 text-sm font-medium text-gray-700 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-3.5 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-gray-700 peer-focus:bg-white"
+            >
+                Subject
+            </label>
+        </div>
+        
+        <!-- Message Field -->
+        <div class="relative">
+            <textarea 
+                id="message" 
+                name="message" 
+                rows="4" 
+                class="py-3 px-4 block w-full shadow-sm focus:ring-yellow-500 focus:border-yellow-500 border-gray-300 rounded-md peer placeholder-transparent"
+                placeholder=" "
+                required
+            ></textarea>
+            <label 
+                for="message" 
+                class="absolute left-4 -top-2.5 bg-white px-1 text-sm font-medium text-gray-700 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-3.5 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-gray-700 peer-focus:bg-white"
+            >
+                Your Message
+            </label>
+            <div class="mt-1 text-xs text-gray-500 peer-focus:text-yellow-600">Please include relevant details</div>
+        </div>
+        
+        <!-- Submit Button -->
+        <div>
+            <button 
+                type="submit" 
+                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-yellow-600 hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition-all hover:scale-[1.01] active:scale-[0.99]"
+            >
+                <span class="group-hover:translate-x-1 transition-transform duration-200">Send Message</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 group-hover:translate-x-1 transition-transform duration-200">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                </svg>
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Custom focus styles */
+    input:focus, textarea:focus, select:focus {
+        outline: 2px solid rgba(234, 179, 8, 0.3);
+        outline-offset: 2px;
+    }
+    
+    /* Custom select arrow */
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+    }
+    
+    /* Animation for floating labels */
+    .peer:focus ~ label, .peer:not(:placeholder-shown) ~ label {
+        transform: translateY(0) scale(0.85);
+    }
+    
+    /* Helper text animation */
+    .peer:focus ~ div {
+        transform: translateY(0);
+        opacity: 1;
+    }
+</style>
+
+<script>
+    // Add character counter for message field
+    document.addEventListener('DOMContentLoaded', function() {
+        const messageField = document.getElementById('message');
+        const charCounter = document.createElement('div');
+        charCounter.className = 'absolute right-2 bottom-2 text-xs text-gray-500';
+        messageField.parentElement.appendChild(charCounter);
+        
+        messageField.addEventListener('input', function() {
+            const remaining = 500 - this.value.length;
+            charCounter.textContent = `${remaining} characters remaining`;
+            charCounter.style.color = remaining < 50 ? '#dc2626' : remaining < 100 ? '#ea580c' : '#6b7280';
+        });
+        
+        // Add subtle animation to submit button
+        const submitBtn = document.querySelector('button[type="submit"]');
+        submitBtn.classList.add('group');
+    });
+</script>
+                
+                <!-- Contact Information -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Contact <span class="text-yellow-600">Information</span></h2>
+                    <div class="bg-gray-50 rounded-xl p-8 shadow-inner">
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Address</h3>
+                                    <p class="text-gray-600">No 118 High Street, Turffontein,JHB, South Africa</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Phone</h3>
+                                    <p class="text-gray-600">011 681 0465</p>
+                                    <div class="mt-2">
+                                        <h4 class="text-sm font-medium text-gray-900">Block Contacts:</h4>
+                                        <ul class="text-gray-600 text-sm mt-1 space-y-1">
+                                            <li>Block A (EC, MP, KZN): 083 527 2684</li>
+                                            <li>Block B (NC, FS, WC): 078 738 0485</li>
+                                            <li>Block C (NW, LP, GP): 072 861 9567</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Email</h3>
+                                    <p class="text-gray-600">masikulebc@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">WhatsApp</h3>
+                                    <p class="text-gray-600">076 589 1021</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 text-yellow-600">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Operating Hours</h3>
+                                    <p class="text-gray-600">Monday - Friday: 8:00 AM - 5:00 PM</p>
+                                    <p class="text-gray-600">Saturday: 9:00 AM - 1:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+    <h3 class="text-lg font-medium text-gray-900 mb-4">Follow Us</h3>
+    <div class="flex space-x-4">
+        <a href="https://www.facebook.com/CommunityShop2024" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-yellow-600 transition duration-300">
+            <i class="fab fa-facebook-f text-xl"></i>
+            <span class="sr-only">Facebook</span>
+        </a>
+        <a href="https://twitter.com/CommunityShop2024" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-yellow-600 transition duration-300">
+            <i class="fab fa-twitter text-xl"></i>
+            <span class="sr-only">Twitter</span>
+        </a>
+        <a href="https://www.instagram.com/CommunityShop2024" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-yellow-600 transition duration-300">
+            <i class="fab fa-instagram text-xl"></i>
+            <span class="sr-only">Instagram</span>
+        </a>
+        <a href="https://www.linkedin.com/company/communityshop2024" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-yellow-600 transition duration-300">
+            <i class="fab fa-linkedin-in text-xl"></i>
+            <span class="sr-only">LinkedIn</span>
+        </a>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Section -->
+            <div class="mt-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">Our <span class="text-yellow-600">Location</span></h2>
+                <div class="rounded-xl overflow-hidden shadow-lg h-96">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.041986383072!2d28.03746631502889!3d-26.19553798344238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e950c1a1e6e414d%3A0x8e1a7e1e1e1e1e1e!2s10%20Trump%20St%2C%20Johannesburg%2C%202000!5e0!3m2!1sen!2sza!4v1620000000000!5m2!1sen!2sza" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+       
+        <!-- Testimonials -->
+        <div id="stories" class="py-20 bg-yellow-600 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Success <span class="text-white">Stories</span></h2>
+                    <p class="text-xl max-w-3xl mx-auto">
+                        Hear from community organizations and entrepreneurs who have benefited from our programs.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white bg-opacity-10 rounded-lg p-8 backdrop-filter backdrop-blur-sm">
+                        <div class="flex items-center mb-6">
+                            <img class="h-12 w-12 rounded-full" src="images/nomsa.jpg" alt="Testimonial">
+                            <div class="ml-4">
+                                <h4 class="font-bold">Nomsa Dlamini</h4>
+                                <p class="text-yellow-200">Spazza Shop Owner, Soweto</p>
+                            </div>
+                        </div>
+                        <p class="italic">
+                            "Through SABCDA's program, my spazza shop has grown from a small kiosk to a proper retail store. The training and wholesale access have transformed my business."
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 rounded-lg p-8 backdrop-filter backdrop-blur-sm">
+                        <div class="flex items-center mb-6">
+                            <img class="h-12 w-12 rounded-full" src="images/dshanp.jpg" alt="Testimonial">
+                            <div class="ml-4">
+                                <h4 class="font-bold">Thabo Mbeki</h4>
+                                <p class="text-yellow-200">Community Leader, Eastern Cape</p>
+                            </div>
+                        </div>
+                        <p class="italic">
+                            "The business forums have brought our community together and created real economic opportunities. We've started three community-owned enterprises in the past year."
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 rounded-lg p-8 backdrop-filter backdrop-blur-sm">
+                        <div class="flex items-center mb-6">
+                            <img class="h-12 w-12 rounded-full" src="images/lerato.jpg" alt="Testimonial">
+                            <div class="ml-4">
+                                <h4 class="font-bold">Lerato Moloi</h4>
+                                <p class="text-yellow-200">Service Provider, Pretoria</p>
+                            </div>
+                        </div>
+                        <p class="italic">
+                            "As a facilitator, I've helped develop 15 spazza shops in my area. The model works, and it's creating jobs and opportunities where they're needed most."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="py-20 bg-gray-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your Community?</h2>
+                <p class="text-xl mb-10 max-w-3xl mx-auto">
+                    Whether you're a community organization, entrepreneur, or service provider, we have opportunities for you to grow and make an impact.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#contact" class="px-8 py-4 bg-yellow-600 text-white font-bold rounded-lg hover:bg-yellow-700 transition duration-300 text-lg">
+                        Join Our Network
+                    </a>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">About SABCDA</h3>
+                    <p class="text-gray-400 mb-4">
+                        The South African Business and Community Development Association is a registered nonprofit organization promoting the RTBCDM model.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-yellow-400">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">Programs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Programs</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">Spazza Shop Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">Business Forums</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">Community Enterprises</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400">Independent Contractors</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-yellow-400"></i>
+                            <span>118 High Street,Turffontein, JHB 2190</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-2 text-yellow-400"></i>
+                            <span>011 681 0465</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-yellow-400"></i>
+                            <span>masikulebc@gmail.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fab fa-whatsapp mt-1 mr-2 text-yellow-400"></i>
+                            <span>076 589 1021</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 South African Business and Community Development Association. All rights reserved.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-yellow-400 text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-yellow-400 text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+       
+        // Scroll animation for sliding cards
+        function checkSlide() {
+            const slideInLefts = document.querySelectorAll('.slide-in-left');
+            const slideInRights = document.querySelectorAll('.slide-in-right');
+            
+            slideInLefts.forEach(slideInLeft => {
+                // Halfway through the element
+                const slideInAt = (window.scrollY + window.innerHeight) - slideInLeft.offsetHeight / 2;
+                // Bottom of the element
+                const elementBottom = slideInLeft.offsetTop + slideInLeft.offsetHeight;
+                const isHalfShown = slideInAt > slideInLeft.offsetTop;
+                const isNotScrolledPast = window.scrollY < elementBottom;
+                
+                if (isHalfShown && isNotScrolledPast) {
+                    slideInLeft.classList.add('active');
+                }
+            });
+            
+            slideInRights.forEach(slideInRight => {
+                // Halfway through the element
+                const slideInAt = (window.scrollY + window.innerHeight) - slideInRight.offsetHeight / 2;
+                // Bottom of the element
+                const elementBottom = slideInRight.offsetTop + slideInRight.offsetHeight;
+                const isHalfShown = slideInAt > slideInRight.offsetTop;
+                const isNotScrolledPast = window.scrollY < elementBottom;
+                
+                if (isHalfShown && isNotScrolledPast) {
+                    slideInRight.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkSlide);
+        // Initialize on load in case elements are already in view
+        window.addEventListener('load', checkSlide);
+         document.addEventListener('alpine:init', () => {
+    Alpine.plugin(Collapse);
+  });
+  // Wait for DOM to load
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize AOS (for fade-up animations)
+  AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+
+  // Counter Animation Logic
+  const counters = document.querySelectorAll('.counter');
+  const speed = 200; // Adjust speed (lower = faster)
+
+  const animateCounters = () => {
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      const count = +counter.innerText.replace(/,/g, ''); // Remove commas if present
+      const increment = target / speed;
+
+      if (count < target) {
+        counter.innerText = Math.ceil(count + increment).toLocaleString();
+        requestAnimationFrame(animateCounters); // Smoother than setTimeout
+      } else {
+        counter.innerText = target.toLocaleString(); // Final value
+      }
+    });
+  };
+
+  // Trigger counters on scroll (IntersectionObserver)
+  const statsSection = document.getElementById('stats');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting) {
+        animateCounters();
+        observer.unobserve(statsSection); // Stop observing after triggering
+      }
+    },
+    { threshold: 0.5 } // Trigger when 50% visible
+  );
+
+  if (statsSection) {
+    observer.observe(statsSection);
+  }
+});
+    </script>
+</body>
+</html>
